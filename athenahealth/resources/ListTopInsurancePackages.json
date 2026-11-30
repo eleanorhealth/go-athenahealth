@@ -1,0 +1,33 @@
+{
+    "insurancepackages": [
+        {
+            "address": "PO BOX 981106",
+            "address2": "",
+            "city": "EL PASO",
+            "insurancepackageid": "26384",
+            "insuranceproducttypename": "PPO",
+            "name": "CIGNA - OPEN ACCESS PLUS",
+            "percentage": "4.2",
+            "phone": "8002446224",
+            "ranking": "1",
+            "state": "TX",
+            "zip": "79998"
+        },
+        {
+            "address": "PO BOX 14079",
+            "address2": "",
+            "city": "LEXINGTON",
+            "insurancepackageid": 3150,
+            "insuranceproducttypename": "EPO",
+            "name": "AETNA - OPEN CHOICE",
+            "percentage": 3.1,
+            "phone": "8008724000",
+            "ranking": 2,
+            "state": "KY",
+            "zip": "40512"
+        }
+    ],
+    "next": "https://api.preview.platform.athenahealth.com/v1/195900/misc/topinsurancepackages?limit=2&offset=2",
+    "previous": "",
+    "totalcount": 4
+}

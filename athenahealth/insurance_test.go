@@ -263,3 +263,67 @@ func TestHTTPClient_GetPatientInsurancePackage(t *testing.T) {
 
 	assert.Equal("Hello World!", string(decoded[:n]))
 }
+
+func TestHTTPClient_ListTopInsurancePackages(t *testing.T) {
+	assert := assert.New(t)
+
+	h := func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal("/misc/topinsurancepackages", strings.TrimPrefix(r.URL.Path, "/v1/"+testPracticeID))
+		assert.Equal("5", r.URL.Query().Get("departmentid"))
+		assert.Equal("2", r.URL.Query().Get("limit"))
+
+		b, _ := os.ReadFile("./resources/ListTopInsurancePackages.json")
+		_, _ = w.Write(b)
+	}
+
+	athenaClient, ts := testClient(h)
+	defer ts.Close()
+
+	res, err := athenaClient.ListTopInsurancePackages(context.Background(), &ListTopInsurancePackagesOptions{
+		DepartmentID: "5",
+		Pagination:   &PaginationOptions{Limit: 2},
+	})
+	assert.NoError(err)
+
+	assert.Len(res.InsurancePackages, 2)
+	assert.Equal(NumberString("26384"), res.InsurancePackages[0].InsurancePackageID)
+	assert.Equal("CIGNA - OPEN ACCESS PLUS", res.InsurancePackages[0].Name)
+
+	// athena may send the same fields as numbers.
+	assert.Equal(NumberString("3150"), res.InsurancePackages[1].InsurancePackageID)
+	assert.Equal(NumberString("3.1"), res.InsurancePackages[1].Percentage)
+
+	assert.Equal(4, res.Pagination.TotalCount)
+	assert.Equal(2, res.Pagination.NextOffset)
+}
+
+func TestHTTPClient_SearchInsurancePackages(t *testing.T) {
+	assert := assert.New(t)
+
+	h := func(w http.ResponseWriter, r *http.Request) {
+		assert.Equal("/insurancepackages", strings.TrimPrefix(r.URL.Path, "/v1/"+testPracticeID))
+		assert.Equal("Aetna", r.URL.Query().Get("insuranceplanname"))
+		assert.Equal("W123", r.URL.Query().Get("memberid"))
+		assert.Equal("NC", r.URL.Query().Get("stateofcoverage"))
+		assert.Equal("500", r.URL.Query().Get("limit"))
+
+		b, _ := os.ReadFile("./resources/SearchInsurancePackages.json")
+		_, _ = w.Write(b)
+	}
+
+	athenaClient, ts := testClient(h)
+	defer ts.Close()
+
+	res, err := athenaClient.SearchInsurancePackages(context.Background(), &SearchInsurancePackagesOptions{
+		InsurancePlanName: "Aetna",
+		MemberID:          "W123",
+		StateOfCoverage:   "NC",
+		Pagination:        &PaginationOptions{Limit: 500},
+	})
+	assert.NoError(err)
+
+	assert.Len(res.InsurancePackages, 2)
+	assert.Equal(NumberString("3150"), res.InsurancePackages[0].InsurancePackageID)
+	assert.Equal("AETNA - OPEN CHOICE", res.InsurancePackages[0].InsurancePlanName)
+	assert.Equal(NumberString("280894"), res.InsurancePackages[1].InsurancePackageID)
+}
