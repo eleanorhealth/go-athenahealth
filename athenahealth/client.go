@@ -57,6 +57,10 @@ type Client interface {
 	GetPatientInsuranceCardImage(ctx context.Context, patientID, insuranceID string) (*GetPatientInsuranceCardImageResult, error)
 	CheckPatientInsuranceEligibility(ctx context.Context, opts *CheckPatientInsuranceEligibilityOptions) error
 
+	// Insurance Packages
+	ListTopInsurancePackages(ctx context.Context, opts *ListTopInsurancePackagesOptions) (*ListTopInsurancePackagesResult, error)
+	SearchInsurancePackages(ctx context.Context, opts *SearchInsurancePackagesOptions) (*SearchInsurancePackagesResult, error)
+
 	// Patient Drivers License
 	AddPatientDriversLicenseDocument(ctx context.Context, patientID string, opts *AddPatientDriversLicenseDocumentOptions) (*AddPatientDriversLicenseDocumentResult, error)
 	AddPatientDriversLicenseDocumentReader(ctx context.Context, patientID string, opts *AddPatientDriversLicenseDocumentReaderOptions) (*AddPatientDriversLicenseDocumentResult, error)

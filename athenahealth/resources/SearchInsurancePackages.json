@@ -1,0 +1,26 @@
+{
+    "insurances": [
+        {
+            "addresslist": [
+                {
+                    "address1": "PO BOX 14079",
+                    "city": "LEXINGTON",
+                    "state": "KY",
+                    "zip": "40512"
+                }
+            ],
+            "affiliations": [],
+            "insurancepackageid": 3150,
+            "insuranceplanname": "AETNA - OPEN CHOICE"
+        },
+        {
+            "addresslist": [],
+            "affiliations": [],
+            "insurancepackageid": "280894",
+            "insuranceplanname": "AETNA - MEDICARE ADVANTAGE"
+        }
+    ],
+    "next": "",
+    "previous": "",
+    "totalcount": 2
+}
