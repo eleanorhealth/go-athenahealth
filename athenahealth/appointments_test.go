@@ -80,6 +80,29 @@ func TestHTTPClient_ListBookedAppointments(t *testing.T) {
 	assert.NoError(err)
 }
 
+func TestHTTPClient_ListBookedAppointments_DecimalCopay(t *testing.T) {
+	assert := assert.New(t)
+
+	h := func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`{"totalcount": 2, "appointments": [
+			{"appointmentid": "1", "copay": 17.86, "appointmentcopay": {"collectedforother": 0, "collectedforappointment": 5.5, "insurancecopay": 17.86}},
+			{"appointmentid": "2", "copay": "25.00", "appointmentcopay": {"collectedforother": "0", "collectedforappointment": "0", "insurancecopay": "25.00"}}
+		]}`))
+	}
+
+	athenaClient, ts := testClient(h)
+	defer ts.Close()
+
+	res, err := athenaClient.ListBookedAppointments(context.Background(), nil)
+
+	assert.NoError(err)
+	assert.Len(res.BookedAppointments, 2)
+	assert.Equal(NumberString("17.86"), res.BookedAppointments[0].Copay)
+	assert.Equal(NumberString("5.5"), res.BookedAppointments[0].AppointmentCopay.CollectedForAppointment)
+	assert.Equal(NumberString("25.00"), res.BookedAppointments[1].Copay)
+	assert.Equal(NumberString("25.00"), res.BookedAppointments[1].AppointmentCopay.InsuranceCopay)
+}
+
 func TestHTTPClient_ListChangedAppointments(t *testing.T) {
 	assert := assert.New(t)
 

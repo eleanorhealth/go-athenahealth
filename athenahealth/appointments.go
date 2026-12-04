@@ -94,9 +94,9 @@ type ProcedureCodes struct {
 }
 
 type AppointmentCopay struct {
-	CollectedForOther       int `json:"collectedforother"`
-	CollectedForAppointment int `json:"collectedforappointment"`
-	InsuranceCopay          int `json:"insurancecopay"`
+	CollectedForOther       NumberString `json:"collectedforother"`
+	CollectedForAppointment NumberString `json:"collectedforappointment"`
+	InsuranceCopay          NumberString `json:"insurancecopay"`
 }
 
 type AppointmentNotes struct {
@@ -127,7 +127,7 @@ type BookedAppointment struct {
 	Claims                       []*Claim           `json:"claims"`
 	CoordinatorEnterprise        bool               `json:"coordinatorenterprise"`
 	CoordinatorEnterpriseYN      string             `json:"coordinatorenterpriseyn"`
-	Copay                        int                `json:"copay"`
+	Copay                        NumberString       `json:"copay"`
 	Date                         string             `json:"date"`
 	DepartmentID                 string             `json:"departmentid"`
 	Duration                     int                `json:"duration"`
